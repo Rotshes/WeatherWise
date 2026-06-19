@@ -24,6 +24,36 @@ We built it as the final project for the Android Native Development course.
 There are 6 fragments: Today, Search, Forecast, Air Quality, Favorites, and Map. The first
 five are reached from the bottom navigation bar; Map opens from the Today screen.
 
+### Today
+
+Current weather at your location, with hourly strip and clothing tips.
+
+![Today screen](docs/screenshots/today.png)
+
+### Search
+
+Look up any city and save it to favorites.
+
+![Search screen](docs/screenshots/search.png)
+
+### Forecast
+
+Hourly strip and next-days outlook for a searched city.
+
+![Forecast screen](docs/screenshots/forecast.png)
+
+### Air Quality
+
+AQI level, health advice, and pollutant breakdown for your location.
+
+![Air Quality screen](docs/screenshots/air-quality.png)
+
+### Favorites
+
+Saved cities with edit, delete, and quick weather summary.
+
+![Favorites screen](docs/screenshots/favorites.png)
+
 ## Settings
 
 Tap the **⋮** menu (top-right) on any screen to open Settings:
