@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Used to stash the running icon animation on the ImageView so it can be cancelled
+         before a new one starts (e.g. when a RecyclerView row is rebound). -->
+    <item name="weather_icon_animator" type="id" />
+</resources>

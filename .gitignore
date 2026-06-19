@@ -1,0 +1,64 @@
+# ── Android build outputs ─────────────────────────────────────────────────────
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java / Kotlin artifacts
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+*.ctxt
+
+# Generated files
+bin/
+gen/
+out/
+release/
+
+# Gradle files
+.gradle/
+build/
+.kotlin/
+
+# Local configuration file (contains API keys — never commit!)
+local.properties
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Android Studio / IntelliJ
+*.iml
+.idea/
+*.iws
+*.ipr
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Google Services — contains Firebase project ID / API keys
+google-services.json
+
+# Keystore files
+*.jks
+*.keystore
+
+# Log files
+*.log
+hs_err_pid*
+replay_pid*
+
+# Preview directory (development-only HTML mockups)
+preview/

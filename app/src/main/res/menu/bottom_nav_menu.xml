@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/todayFragment"
+        android:icon="@android:drawable/ic_menu_today"
+        android:title="@string/today" />
+
+    <item
+        android:id="@+id/searchFragment"
+        android:icon="@android:drawable/ic_menu_search"
+        android:title="@string/search" />
+
+    <item
+        android:id="@+id/forecastFragment"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="@string/forecast" />
+
+    <item
+        android:id="@+id/airQualityFragment"
+        android:icon="@android:drawable/ic_menu_view"
+        android:title="@string/air_quality" />
+
+    <item
+        android:id="@+id/favoritesFragment"
+        android:icon="@android:drawable/btn_star_big_on"
+        android:title="@string/favorites" />
+
+</menu>

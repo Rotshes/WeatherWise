@@ -1,0 +1,4 @@
+-keepattributes Signature
+-keepattributes *Annotation*
+-keep class com.weatherwise.data.remote.model.** { *; }
+-keep class com.weatherwise.data.local.entity.** { *; }

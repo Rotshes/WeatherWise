@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Scaled to fit the adaptive-icon safe zone so the sun and cloud aren't clipped. -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.72"
+        android:scaleY="0.72">
+
+        <!-- Sun -->
+        <path
+            android:fillColor="#FFB300"
+            android:pathData="M72,34m-14,0a14,14 0,1 1,28 0a14,14 0,1 1,-28 0" />
+
+        <!-- Sun rays -->
+        <path
+            android:fillColor="#FFB300"
+            android:pathData="M72,14 L74,22 L70,22 Z" />
+        <path
+            android:fillColor="#FFB300"
+            android:pathData="M92,34 L84,36 L84,32 Z" />
+        <path
+            android:fillColor="#FFB300"
+            android:pathData="M72,54 L74,46 L70,46 Z" />
+        <path
+            android:fillColor="#FFB300"
+            android:pathData="M52,34 L60,36 L60,32 Z" />
+        <path
+            android:fillColor="#FFB300"
+            android:pathData="M86,20 L80,26 L78,22 Z" />
+        <path
+            android:fillColor="#FFB300"
+            android:pathData="M86,48 L80,42 L78,46 Z" />
+        <path
+            android:fillColor="#FFB300"
+            android:pathData="M58,20 L64,26 L60,28 Z" />
+        <path
+            android:fillColor="#FFB300"
+            android:pathData="M58,48 L64,42 L60,40 Z" />
+
+        <!-- Cloud -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M24,68 C24,58 32,50 43,50 C45,44 51,40 59,40 C69,40 77,48 77,58 C84,58 90,64 90,72 C90,80 84,86 76,86 L36,86 C28,86 22,80 22,72 C22,68 23,68 24,68 Z" />
+
+        <!-- Rain drops -->
+        <path
+            android:fillColor="#42A5F5"
+            android:pathData="M48,78 C48,76 50,74 51,76 C52,78 50,80 48,78 Z" />
+        <path
+            android:fillColor="#42A5F5"
+            android:pathData="M58,82 C58,80 60,78 61,80 C62,82 60,84 58,82 Z" />
+        <path
+            android:fillColor="#42A5F5"
+            android:pathData="M68,78 C68,76 70,74 71,76 C72,78 70,80 68,78 Z" />
+
+    </group>
+
+</vector>

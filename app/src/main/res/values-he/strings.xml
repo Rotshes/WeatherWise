@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WeatherWise</string>
+
+    <!-- Bottom navigation / screen titles -->
+    <string name="today">היום</string>
+    <string name="search">חיפוש</string>
+    <string name="forecast">תחזית</string>
+    <string name="air_quality">איכות אוויר</string>
+    <string name="favorites">מועדפים</string>
+    <string name="map">מפה</string>
+
+    <!-- General buttons -->
+    <string name="save">שמירה</string>
+    <string name="edit">עריכה</string>
+    <string name="delete">מחיקה</string>
+    <string name="cancel">ביטול</string>
+    <string name="grant">אישור</string>
+    <string name="undo">ביטול פעולה</string>
+
+    <!-- Search / forecast -->
+    <string name="enter_city_hint">הקלידו שם עיר</string>
+    <string name="search_city_weather">חפשו עיר כדי לראות את מזג האוויר שלה</string>
+    <string name="search_city_forecast">חפשו עיר כדי לראות את התחזית שלה</string>
+    <string name="weather_icon_desc">סמל מזג אוויר</string>
+
+    <!-- Today / weather details -->
+    <string name="city_country_format">%1$s, %2$s</string>
+    <string name="feels_like_format">מרגיש כמו %1$s</string>
+    <string name="humidity_format">לחות: %1$d%%</string>
+    <string name="wind_format">רוח: %1$.1f מ׳/ש׳</string>
+    <string name="pressure_format">לחץ: %1$d hPa</string>
+    <string name="sunrise_format">זריחה %1$s</string>
+    <string name="sunset_format">שקיעה %1$s</string>
+    <string name="hourly_label">לפי שעה</string>
+    <string name="daily_label">בימים הקרובים</string>
+    <string name="save_to_favorites">הוספה למועדפים</string>
+    <string name="open_map">פתיחת מפה</string>
+
+    <!-- Weather condition descriptions (from OpenWeatherMap "main" field) -->
+    <string name="condition_clear">שמיים בהירים</string>
+    <string name="condition_clouds">מעונן</string>
+    <string name="condition_rain">גשם</string>
+    <string name="condition_drizzle">טפטוף</string>
+    <string name="condition_thunderstorm">סופת רעמים</string>
+    <string name="condition_snow">שלג</string>
+    <string name="condition_mist">ערפל / אובך</string>
+
+    <!-- Weather alerts (dangerous conditions) -->
+    <string name="alert_prefix">⚠️ %1$s</string>
+    <string name="alert_thunderstorm">אזהרת סופת רעמים — הישארו בבית והתרחקו משטחים פתוחים</string>
+    <string name="alert_heat">חום קיצוני — שתו מים והימנעו מהשמש בשעות הצהריים</string>
+    <string name="alert_freeze">טמפרטורות קפואות — היזהרו מקרח והתלבשו בחום רב</string>
+    <string name="alert_wind">רוחות חזקות — אבטחו חפצים רופפים והיזהרו בחוץ</string>
+
+    <!-- Clothing tips -->
+    <string name="tip_umbrella">קחו מטרייה, ייתכן גשם</string>
+    <string name="tip_coat">קר בחוץ, לבשו מעיל חם</string>
+    <string name="tip_jacket">מעט קריר, ז׳קט קל יספיק</string>
+    <string name="tip_normal">מזג אוויר נעים, התלבשו רגיל</string>
+    <string name="tip_hot">חם בחוץ, לבשו בגדים קלים ושתו מים</string>
+
+    <!-- Location -->
+    <string name="location_permission_denied">כדי להציג את מזג האוויר באזורכם נדרשת הרשאת מיקום. אפשרו אותה כדי להמשיך.</string>
+    <string name="location_unavailable">לא הצלחנו לאתר את מיקומכם. נסו שוב.</string>
+
+    <!-- Settings -->
+    <string name="settings">הגדרות</string>
+    <string name="settings_dark_mode">מצב כהה</string>
+    <string name="settings_language">שפה</string>
+    <string name="settings_temperature">טמפרטורה</string>
+    <string name="unit_celsius">°C</string>
+    <string name="unit_fahrenheit">°F</string>
+    <string name="language_english">English</string>
+    <string name="language_hebrew">עברית</string>
+    <string name="settings_done">סיום</string>
+
+    <!-- Air quality -->
+    <string name="aqi_location_format">המיקום שלכם · %1$s</string>
+    <string name="aqi_location_loading">המיקום הנוכחי שלכם</string>
+    <string name="aqi_index_format">AQI %1$d / 5</string>
+    <string name="aqi_pollutants_label">מזהמים (µg/m³)</string>
+    <string name="aqi_value_format">%1$.1f µg/m³</string>
+    <string name="aqi_updated_format">עודכן %1$s</string>
+    <string name="aqi_health_title">המלצה בריאותית</string>
+    <string name="aqi_main_pollutant_format">מזהם עיקרי: %1$s</string>
+
+    <string name="pollutant_pm25">PM2.5</string>
+    <string name="pollutant_pm10">PM10</string>
+    <string name="pollutant_o3">O₃</string>
+    <string name="pollutant_no2">NO₂</string>
+    <string name="pollutant_co">CO</string>
+
+    <string name="aqi_level_1">טובה</string>
+    <string name="aqi_level_2">סבירה</string>
+    <string name="aqi_level_3">בינונית</string>
+    <string name="aqi_level_4">ירודה</string>
+    <string name="aqi_level_5">ירודה מאוד</string>
+
+    <string name="aqi_advice_1">איכות האוויר טובה — זמן מצוין לפעילות בחוץ.</string>
+    <string name="aqi_advice_2">איכות האוויר סבירה. אנשים רגישים במיוחד כדאי שישקלו להגביל מאמץ ממושך בחוץ.</string>
+    <string name="aqi_advice_3">קבוצות רגישות עלולות לחוש השפעות קלות. שקלו להפחית פעילות ממושכת או אינטנסיבית בחוץ.</string>
+    <string name="aqi_advice_4">האוויר אינו בריא. הגבילו מאמץ ממושך בחוץ ושמרו על חלונות סגורים.</string>
+    <string name="aqi_advice_5">התראה בריאותית. הימנעו מפעילות בחוץ וענדו מסכה אם עליכם לצאת.</string>
+
+    <!-- Favorites -->
+    <string name="add_favorite">הוספת עיר</string>
+    <string name="edit_favorite">עריכת עיר</string>
+    <string name="delete_favorite">מחיקת עיר</string>
+    <string name="delete_confirmation">להסיר את %1$s מהמועדפים?</string>
+    <string name="favorite_deleted">הוסר מהמועדפים</string>
+    <string name="added_on_format">נוסף %1$s</string>
+    <string name="added_to_favorites">%1$s נוספה למועדפים</string>
+    <string name="empty_favorites_title">אין עדיין ערים שמורות</string>
+    <string name="empty_favorites_subtitle">שמרו ערים שחשובות לכם וצפו במזג האוויר שלהן כאן בכל עת</string>
+    <string name="search_a_city">חפשו עיר</string>
+    <string name="label_hint">תווית (לא חובה, למשל בית)</string>
+    <string name="name_required">יש להזין שם עיר</string>
+    <string name="city_added">העיר נוספה למועדפים</string>
+    <string name="city_not_found">העיר לא נמצאה</string>
+
+    <!-- Map -->
+    <string name="map_tap_hint">הקישו בכל מקום במפה כדי לראות את מזג האוויר שם</string>
+</resources>
