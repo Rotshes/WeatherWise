@@ -305,6 +305,16 @@ class TodayFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         timeHandler.post(timeTicker)
+        refreshLocalizedDisplay()
+    }
+
+    // Re-applies strings after a locale or °C/°F change when LiveData does not re-emit.
+    private fun refreshLocalizedDisplay() {
+        currentWeather?.let { bindWeather(it) }
+        when (val status = viewModel.forecast.value?.status) {
+            is Status.Success -> hourlyAdapter.setItems(status.data.slots.take(8))
+            else -> Unit
+        }
     }
 
     override fun onPause() {

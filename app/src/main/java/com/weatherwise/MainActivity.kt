@@ -90,8 +90,17 @@ class MainActivity : AppCompatActivity() {
                     SettingsManager.LANG_ENGLISH
                 }
                 val fahrenheit = temperatureGroup.checkedRadioButtonId == R.id.rbFahrenheit
+                val languageChanged = language != SettingsManager.savedLanguage(this)
+                val themeChanged = dark != SettingsManager.isDarkMode(this)
+                val tempChanged = fahrenheit != SettingsManager.isFahrenheit(this)
+
                 SettingsManager.applySettings(this, dark, language, fahrenheit)
-                recreate()
+
+                // Language and theme are recreated by AppCompat. Only recreate manually when
+                // only the temperature unit changed (avoids a double-recreate race on some phones).
+                if (tempChanged && !languageChanged && !themeChanged) {
+                    recreate()
+                }
             }
             .show()
     }

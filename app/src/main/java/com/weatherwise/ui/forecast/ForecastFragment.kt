@@ -14,6 +14,7 @@ import com.weatherwise.databinding.FragmentForecastBinding
 import com.weatherwise.domain.model.Forecast
 import com.weatherwise.ui.adapter.DailyForecastAdapter
 import com.weatherwise.ui.adapter.ForecastAdapter
+import com.weatherwise.util.Resource
 import com.weatherwise.util.Status
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -54,6 +55,12 @@ class ForecastFragment : Fragment() {
         }
 
         observeForecast()
+        syncUiToViewModel()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        syncUiToViewModel()
     }
 
     private fun performSearch() {
@@ -67,25 +74,53 @@ class ForecastFragment : Fragment() {
 
     private fun observeForecast() {
         viewModel.forecast.observe(viewLifecycleOwner) { resource ->
-            when (val status = resource.status) {
-                is Status.Loading -> {
-                    binding.progressBar.visibility = View.VISIBLE
-                    binding.forecastContent.visibility = View.GONE
-                    binding.tvEmptyState.visibility = View.GONE
-                }
-                is Status.Success -> {
-                    binding.progressBar.visibility = View.GONE
-                    binding.forecastContent.visibility = View.VISIBLE
-                    bindForecast(status.data)
-                }
-                is Status.Error -> {
-                    binding.progressBar.visibility = View.GONE
-                    binding.forecastContent.visibility = View.GONE
-                    binding.tvEmptyState.visibility = View.VISIBLE
+            applyForecastResource(resource, showErrorToast = true)
+        }
+    }
+
+    // Restores the search field and forecast UI from the ViewModel (survives tab switches
+    // and language changes). Empty hint is shown only before the first successful search.
+    private fun syncUiToViewModel() {
+        viewModel.lastSearchedCity()?.let { name ->
+            binding.etCitySearch.setText(name)
+            binding.etCitySearch.setSelection(name.length)
+        }
+        applyForecastResource(viewModel.forecast.value, showErrorToast = false)
+    }
+
+    private fun applyForecastResource(resource: Resource<Forecast>?, showErrorToast: Boolean) {
+        if (resource == null) {
+            showEmptyState()
+            return
+        }
+        when (val status = resource.status) {
+            is Status.Loading -> {
+                binding.progressBar.visibility = View.VISIBLE
+                binding.forecastContent.visibility = View.GONE
+                binding.tvEmptyState.visibility = View.GONE
+            }
+            is Status.Success -> {
+                binding.progressBar.visibility = View.GONE
+                binding.tvEmptyState.visibility = View.GONE
+                binding.forecastContent.visibility = View.VISIBLE
+                bindForecast(status.data)
+            }
+            is Status.Error -> {
+                binding.progressBar.visibility = View.GONE
+                showEmptyState()
+                if (showErrorToast) {
                     Toast.makeText(requireContext(), status.message, Toast.LENGTH_LONG).show()
                 }
             }
         }
+    }
+
+    private fun showEmptyState() {
+        binding.progressBar.visibility = View.GONE
+        binding.forecastContent.visibility = View.GONE
+        binding.tvEmptyState.visibility = View.VISIBLE
+        hourlyAdapter.setItems(emptyList())
+        dailyAdapter.setItems(emptyList())
     }
 
     private fun bindForecast(forecast: Forecast) {

@@ -45,6 +45,8 @@ class AirQualityFragment : Fragment() {
     // onDestroyView, so the next request would never deliver a location.
     private var locationCts: CancellationTokenSource? = null
 
+    private var currentAirQuality: AirQuality? = null
+
     private val locationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
@@ -94,6 +96,7 @@ class AirQualityFragment : Fragment() {
     }
 
     private fun bindAirQuality(air: AirQuality) {
+        currentAirQuality = air
         val ctx = requireContext()
         binding.tvAqiLevel.text = getString(AirQualityGuide.levelRes(air.aqi))
         binding.tvAqiIndex.text = getString(R.string.aqi_index_format, air.aqi)
@@ -237,6 +240,17 @@ class AirQualityFragment : Fragment() {
     private fun showPermissionDenied() {
         binding.progressBar.visibility = View.GONE
         binding.layoutPermissionDenied.visibility = View.VISIBLE
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val locationName = viewModel.locationName.value.orEmpty()
+        binding.tvAqiLocation.text = if (locationName.isNotBlank()) {
+            getString(R.string.aqi_location_format, locationName)
+        } else {
+            getString(R.string.aqi_location_loading)
+        }
+        currentAirQuality?.let { bindAirQuality(it) }
     }
 
     override fun onDestroyView() {

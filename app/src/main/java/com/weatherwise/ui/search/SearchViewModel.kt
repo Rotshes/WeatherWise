@@ -38,10 +38,7 @@ class SearchViewModel @Inject constructor(
         }
     }
 
-    // Clears the last search so returning to the tab starts fresh.
-    fun clear() {
-        city.value = null
-    }
+    fun lastSearchedCity(): String? = city.value?.first
 
     fun saveToFavorites(weather: Weather) {
         viewModelScope.launch { favoriteRepository.addFavorite(weather.toFavoriteEntity()) }

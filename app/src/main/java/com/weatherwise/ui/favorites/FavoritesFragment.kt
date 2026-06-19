@@ -68,6 +68,9 @@ class FavoritesFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        if (currentFavorites.isNotEmpty()) {
+            favoriteAdapter.setItems(currentFavorites)
+        }
         viewModel.refreshWeatherSnapshots(currentFavorites)
     }
 

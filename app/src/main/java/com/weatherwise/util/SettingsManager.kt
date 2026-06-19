@@ -48,40 +48,45 @@ object SettingsManager {
         AppCompatDelegate.setDefaultNightMode(mode)
     }
 
-    fun currentLanguage(): String {
-        val tag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
-        return when {
-            tag.startsWith(LANG_HEBREW) || tag.startsWith("iw") -> LANG_HEBREW
-            tag.startsWith(LANG_ENGLISH) -> LANG_ENGLISH
-            else -> LANG_ENGLISH
-        }
-    }
+    fun currentLanguage(): String =
+        normalizedLanguage(AppCompatDelegate.getApplicationLocales().toLanguageTags())
 
     // Always English so city/country names stay in Latin script; UI text is localized separately.
     fun apiLanguageCode(): String = LANG_ENGLISH
 
     fun setLanguage(language: String) {
+        if (normalizedLanguage(AppCompatDelegate.getApplicationLocales().toLanguageTags()) == language) {
+            return
+        }
         AppCompatDelegate.setApplicationLocales(
             LocaleListCompat.forLanguageTags(language)
         )
     }
 
-    // Saves theme, language, and temperature unit; applies theme + language immediately.
+    // Saves theme, language, and temperature unit. Locale and night mode trigger an automatic
+    // activity recreation via AppCompat — do not call Activity.recreate() on top of that.
     fun applySettings(context: Context, dark: Boolean, language: String, fahrenheit: Boolean) {
+        val nightMode =
+            if (dark) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+        val languageChanged = savedLanguage(context) != language
+        val themeChanged = savedNightMode(context) != nightMode
+
         activeLanguage = language
         useFahrenheitUnit = fahrenheit
         prefs(context).edit()
-            .putInt(
-                KEY_NIGHT_MODE,
-                if (dark) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
-            )
+            .putInt(KEY_NIGHT_MODE, nightMode)
             .putString(KEY_LANGUAGE, language)
             .putBoolean(KEY_FAHRENHEIT, fahrenheit)
-            .apply()
-        setLanguage(language)
-        AppCompatDelegate.setDefaultNightMode(
-            if (dark) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
-        )
+            .commit()
+
+        if (languageChanged) setLanguage(language)
+        if (themeChanged) AppCompatDelegate.setDefaultNightMode(nightMode)
+    }
+
+    private fun normalizedLanguage(tag: String): String = when {
+        tag.startsWith(LANG_HEBREW) || tag.startsWith("iw") -> LANG_HEBREW
+        tag.startsWith(LANG_ENGLISH) -> LANG_ENGLISH
+        else -> LANG_ENGLISH
     }
 
     private fun prefs(context: Context) =

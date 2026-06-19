@@ -12,6 +12,7 @@ import com.bumptech.glide.Glide
 import com.weatherwise.R
 import com.weatherwise.databinding.FragmentSearchBinding
 import com.weatherwise.domain.model.Weather
+import com.weatherwise.util.Resource
 import com.weatherwise.util.Status
 import com.weatherwise.util.TemperatureFormatter
 import com.weatherwise.util.WeatherConditionLocalizer
@@ -62,21 +63,12 @@ class SearchFragment : Fragment() {
         }
 
         observeWeather()
-        resetToEmptyState()
+        syncUiToViewModel()
     }
 
     override fun onResume() {
         super.onResume()
-        resetToEmptyState()
-    }
-
-    private fun resetToEmptyState() {
-        viewModel.clear()
-        currentWeather = null
-        binding.etCitySearch.text?.clear()
-        binding.progressBar.visibility = View.GONE
-        binding.weatherContent.visibility = View.GONE
-        binding.tvEmptyState.visibility = View.VISIBLE
+        syncUiToViewModel()
     }
 
     private fun performSearch() {
@@ -90,26 +82,52 @@ class SearchFragment : Fragment() {
 
     private fun observeWeather() {
         viewModel.weather.observe(viewLifecycleOwner) { resource ->
-            when (val status = resource.status) {
-                is Status.Loading -> {
-                    binding.progressBar.visibility = View.VISIBLE
-                    binding.weatherContent.visibility = View.GONE
-                    binding.tvEmptyState.visibility = View.GONE
-                }
-                is Status.Success -> {
-                    binding.progressBar.visibility = View.GONE
-                    binding.weatherContent.visibility = View.VISIBLE
-                    binding.tvEmptyState.visibility = View.GONE
-                    bindWeather(status.data)
-                }
-                is Status.Error -> {
-                    binding.progressBar.visibility = View.GONE
-                    binding.weatherContent.visibility = View.GONE
-                    binding.tvEmptyState.visibility = View.VISIBLE
+            applyWeatherResource(resource, showErrorToast = true)
+        }
+    }
+
+    // Restores the search field and weather UI from the ViewModel (survives tab switches
+    // and language changes). Empty hint is shown only before the first successful search.
+    private fun syncUiToViewModel() {
+        viewModel.lastSearchedCity()?.let { name ->
+            binding.etCitySearch.setText(name)
+            binding.etCitySearch.setSelection(name.length)
+        }
+        applyWeatherResource(viewModel.weather.value, showErrorToast = false)
+    }
+
+    private fun applyWeatherResource(resource: Resource<Weather>?, showErrorToast: Boolean) {
+        if (resource == null) {
+            showEmptyState()
+            return
+        }
+        when (val status = resource.status) {
+            is Status.Loading -> {
+                binding.progressBar.visibility = View.VISIBLE
+                binding.weatherContent.visibility = View.GONE
+                binding.tvEmptyState.visibility = View.GONE
+            }
+            is Status.Success -> {
+                binding.progressBar.visibility = View.GONE
+                binding.tvEmptyState.visibility = View.GONE
+                binding.weatherContent.visibility = View.VISIBLE
+                bindWeather(status.data)
+            }
+            is Status.Error -> {
+                binding.progressBar.visibility = View.GONE
+                showEmptyState()
+                if (showErrorToast) {
                     Toast.makeText(requireContext(), status.message, Toast.LENGTH_LONG).show()
                 }
             }
         }
+    }
+
+    private fun showEmptyState() {
+        currentWeather = null
+        binding.progressBar.visibility = View.GONE
+        binding.weatherContent.visibility = View.GONE
+        binding.tvEmptyState.visibility = View.VISIBLE
     }
 
     private fun bindWeather(weather: Weather) {

@@ -17,10 +17,14 @@ class ForecastViewModel @Inject constructor(
     private val weatherRepository: WeatherRepository
 ) : ViewModel() {
 
-    private val city = MutableLiveData<Pair<String, String>>()
+    private val city = MutableLiveData<Pair<String, String>?>(null)
 
-    val forecast: LiveData<Resource<Forecast>> = city.switchMap { (cityName, _) ->
-        weatherRepository.getForecast(cityName)
+    val forecast: LiveData<Resource<Forecast>> = city.switchMap { request ->
+        if (request == null) {
+            MutableLiveData()
+        } else {
+            weatherRepository.getForecast(request.first)
+        }
     }
 
     fun search(cityName: String) {
@@ -28,4 +32,6 @@ class ForecastViewModel @Inject constructor(
             city.value = cityName.trim() to SettingsManager.apiLanguageCode()
         }
     }
+
+    fun lastSearchedCity(): String? = city.value?.first
 }

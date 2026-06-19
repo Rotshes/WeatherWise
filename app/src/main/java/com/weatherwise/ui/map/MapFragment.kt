@@ -184,6 +184,11 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         binding.layoutPermissionDenied.visibility = View.VISIBLE
     }
 
+    override fun onResume() {
+        super.onResume()
+        currentWeather?.let { bindWeather(it) }
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         locationCts?.cancel()
