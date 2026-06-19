@@ -8,18 +8,34 @@ We built it as the final project for the Android Native Development course.
 
 ## What you can do
 
-- See the current weather at your location using the phone's GPS, with a background that
-  changes with the weather and a small "what to wear" tip
-- Search the weather for any city by name
+- See the current weather at your location using GPS, with time-of-day backgrounds,
+  animated weather icons, a local-time clock, clothing tips, and pull-to-refresh
+- Search the weather for any city by name (resets clean each time you open the tab)
 - See an hourly strip and a 5-day forecast for a city
-- Check the air quality (AQI) and the main pollutants around you
+- Check the air quality (AQI) for your current location, with a legend, health advice,
+  and pollutant breakdown
 - Tap anywhere on a map to see the weather at that point
-- Save cities to a favorites list and add, edit or delete them
+- Save cities to a favorites list and add, edit, or delete them
+- Switch between **English and Hebrew**, **dark and light mode**, and **°C / °F**
+  from the settings menu (⋮ on every screen)
 
 ## Screens
 
-There are 6 fragments: Today, Search, Forecast, Air Quality, Favorites and Map. The first
-five are reached from the bottom navigation bar; the Map opens from the Today screen.
+There are 6 fragments: Today, Search, Forecast, Air Quality, Favorites, and Map. The first
+five are reached from the bottom navigation bar; Map opens from the Today screen.
+
+## Settings
+
+Tap the **⋮** menu (top-right) on any screen to open Settings:
+
+| Option | Description |
+|--------|-------------|
+| Dark mode | Toggle light / dark theme |
+| Language | English or Hebrew (full UI + RTL layout) |
+| Temperature | Celsius (°C) or Fahrenheit (°F) |
+
+City names from the API always stay in English. Weather descriptions are localized via
+app string resources.
 
 ## How it works
 
@@ -27,59 +43,61 @@ The app is built with the MVVM pattern. Each screen has a Fragment for the UI an
 ViewModel that holds the screen's data as LiveData. The ViewModel asks a Repository for the
 data, and the repository gets it from the internet (Retrofit) or from the local database
 (Room). The Fragment observes the LiveData, so the screen updates by itself whenever the
-data changes (for example, the favorites list refreshes right after you add or delete a city).
+data changes.
 
-Every request is wrapped in a small `Resource` object that is either Loading, Success or
-Error, so the Fragment can show a spinner, the data, or an error message and never crash.
+Every request is wrapped in a small `Resource` object that is either Loading, Success, or
+Error, so the Fragment can show a spinner, the data, or an error message without crashing.
 
 ## The API
 
-All the data comes from the free OpenWeatherMap API, using three different endpoints:
+All weather data comes from the free OpenWeatherMap API:
 
-- `data/2.5/weather` - current weather
-- `data/2.5/forecast` - 5-day / hourly forecast
-- `data/2.5/air_pollution` - air quality
+- `data/2.5/weather` — current weather
+- `data/2.5/forecast` — 5-day / hourly forecast
+- `data/2.5/air_pollution` — air quality
+
+Google Maps SDK is used for the Map screen.
 
 ## Built with
 
 Kotlin, MVVM, ViewBinding, Navigation Component, LiveData, ViewModel, Room,
-Retrofit + Gson, Hilt, Glide, Coroutines and the Google Maps SDK.
+Retrofit + Gson, Hilt, Glide, Coroutines, SwipeRefreshLayout, and the Google Maps SDK.
 
 ## Running the project
 
 1. Open the project folder in Android Studio.
 
-2. Add your own API keys in `app/build.gradle.kts` (inside `defaultConfig`):
+2. Create or edit `local.properties` in the project root (this file is **not** committed):
 
-   ```kotlin
-   buildConfigField("String", "WEATHER_API_KEY", "\"your_openweathermap_key\"")
-   manifestPlaceholders["MAPS_API_KEY"] = "your_google_maps_key"
+   ```properties
+   sdk.dir=C\:\\path\\to\\your\\Android\\sdk
+   WEATHER_API_KEY=your_openweathermap_key
+   MAPS_API_KEY=your_google_maps_key
    ```
 
-   You can get the keys for free here:
+   Get keys for free here:
    - OpenWeatherMap: https://openweathermap.org/api
    - Google Maps: https://console.cloud.google.com (enable "Maps SDK for Android")
 
-3. Android Studio creates `local.properties` with your SDK path automatically.
+3. Sync Gradle and run on an emulator or a connected phone.
 
-4. Run the app on an emulator or a connected phone.
-
-Without the keys the favorites screen still works fully. The other screens will just show
-an error message instead of crashing.
+Without the keys the favorites screen still works. Other screens show an error instead of
+crashing. On emulators, location may fall back to Tel Aviv if GPS is unavailable.
 
 ## Project structure
 
 ```
 app/src/main/java/com/weatherwise
-  data/local        Room database, DAO and the saved-city entity
-  data/remote       the Retrofit weather service and the API response classes
+  data/local        Room database, DAO, and the saved-city entity
+  data/remote       Retrofit weather service and API response classes
   data/repository   WeatherRepository and FavoriteRepository
-  di                AppModule - provides the API and the database with Hilt
-  domain/model      the data classes the UI works with (Weather, Forecast, AirQuality)
-  ui                one folder per screen (Fragment + ViewModel) and the adapters
-  util              Resource, Constants and WeatherStyle
+  di                AppModule — provides the API and database via Hilt
+  domain/model      Data classes the UI works with (Weather, Forecast, AirQuality)
+  ui                One folder per screen (Fragment + ViewModel) and adapters
+  util              Resource, SettingsManager, TemperatureFormatter,
+                    WeatherConditionLocalizer, WeatherIconAnimator, WeatherStyle, …
 ```
 
 ## Authors
 
-Ori Geva, Sivan Adani and Roy Rotschas
+Ori Geva, Sivan Adani, and Roy Rotshes
