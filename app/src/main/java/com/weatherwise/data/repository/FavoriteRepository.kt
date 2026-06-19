@@ -15,11 +15,19 @@ class FavoriteRepository @Inject constructor(
 
     fun getFavorites(): LiveData<List<FavoriteEntity>> = dao.getAll()
 
-    suspend fun addFavorite(favorite: FavoriteEntity) = dao.insert(favorite)
+    /** Returns true if the city was added, false if it is already saved. */
+    suspend fun addFavorite(favorite: FavoriteEntity): Boolean {
+        if (dao.getByCityAndCountry(favorite.cityName, favorite.country) != null) {
+            return false
+        }
+        dao.insert(favorite)
+        return true
+    }
 
     suspend fun updateFavorite(favorite: FavoriteEntity) = dao.update(favorite)
 
     suspend fun deleteFavorite(favorite: FavoriteEntity) = dao.delete(favorite)
 
-    suspend fun isSaved(city: String): Boolean = dao.getByCity(city) != null
+    suspend fun isSaved(cityName: String, country: String): Boolean =
+        dao.getByCityAndCountry(cityName, country) != null
 }

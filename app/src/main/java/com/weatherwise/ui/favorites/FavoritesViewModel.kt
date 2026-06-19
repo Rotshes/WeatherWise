@@ -31,10 +31,11 @@ class FavoritesViewModel @Inject constructor(
     fun addCityByName(name: String, label: String) {
         viewModelScope.launch {
             val weather = weatherRepository.fetchWeatherByCity(name)
-            if (weather != null) {
-                repository.addFavorite(weather.toFavoriteEntity(label))
+            when {
+                weather == null -> _addStatus.value = false
+                repository.addFavorite(weather.toFavoriteEntity(label)) -> _addStatus.value = true
+                else -> Unit // already saved — no feedback
             }
-            _addStatus.value = weather != null
         }
     }
 

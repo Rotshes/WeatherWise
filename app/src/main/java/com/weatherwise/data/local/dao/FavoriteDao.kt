@@ -18,10 +18,10 @@ interface FavoriteDao {
     @Query("SELECT * FROM favorites ORDER BY addedAt DESC")
     fun getAll(): LiveData<List<FavoriteEntity>>
 
-    @Query("SELECT * FROM favorites WHERE cityName = :city LIMIT 1")
-    suspend fun getByCity(city: String): FavoriteEntity?
+    @Query("SELECT * FROM favorites WHERE cityName = :cityName AND country = :country LIMIT 1")
+    suspend fun getByCityAndCountry(cityName: String, country: String): FavoriteEntity?
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(favorite: FavoriteEntity)
 
     @Update

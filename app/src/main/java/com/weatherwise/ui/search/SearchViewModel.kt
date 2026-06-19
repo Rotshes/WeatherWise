@@ -24,6 +24,9 @@ class SearchViewModel @Inject constructor(
 
     private val city = MutableLiveData<Pair<String, String>?>(null)
 
+    private val _favoriteAdded = MutableLiveData<String?>()
+    val favoriteAdded: LiveData<String?> = _favoriteAdded
+
     val weather: LiveData<Resource<Weather>> = city.switchMap { request ->
         if (request == null) {
             MutableLiveData()
@@ -41,6 +44,16 @@ class SearchViewModel @Inject constructor(
     fun lastSearchedCity(): String? = city.value?.first
 
     fun saveToFavorites(weather: Weather) {
-        viewModelScope.launch { favoriteRepository.addFavorite(weather.toFavoriteEntity()) }
+        viewModelScope.launch {
+            _favoriteAdded.value = if (favoriteRepository.addFavorite(weather.toFavoriteEntity())) {
+                weather.cityName
+            } else {
+                null
+            }
+        }
+    }
+
+    fun clearFavoriteAdded() {
+        _favoriteAdded.value = null
     }
 }

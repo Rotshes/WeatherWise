@@ -27,6 +27,9 @@ class TodayViewModel @Inject constructor(
 
     private val location = MutableLiveData<Triple<Double, Double, String>>()
 
+    private val _favoriteAdded = MutableLiveData<String?>()
+    val favoriteAdded: LiveData<String?> = _favoriteAdded
+
     val weather: LiveData<Resource<Weather>> = location.switchMap { (lat, lon, _) ->
         weatherRepository.getCurrentWeather(lat, lon)
     }
@@ -40,6 +43,16 @@ class TodayViewModel @Inject constructor(
     }
 
     fun saveToFavorites(weather: Weather) {
-        viewModelScope.launch { favoriteRepository.addFavorite(weather.toFavoriteEntity()) }
+        viewModelScope.launch {
+            _favoriteAdded.value = if (favoriteRepository.addFavorite(weather.toFavoriteEntity())) {
+                weather.cityName
+            } else {
+                null
+            }
+        }
+    }
+
+    fun clearFavoriteAdded() {
+        _favoriteAdded.value = null
     }
 }

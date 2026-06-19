@@ -52,17 +52,11 @@ class SearchFragment : Fragment() {
         }
 
         binding.btnSave.setOnClickListener {
-            currentWeather?.let {
-                viewModel.saveToFavorites(it)
-                Toast.makeText(
-                    requireContext(),
-                    getString(R.string.added_to_favorites, it.cityName),
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
+            currentWeather?.let { viewModel.saveToFavorites(it) }
         }
 
         observeWeather()
+        observeFavoriteAdded()
         syncUiToViewModel()
     }
 
@@ -83,6 +77,18 @@ class SearchFragment : Fragment() {
     private fun observeWeather() {
         viewModel.weather.observe(viewLifecycleOwner) { resource ->
             applyWeatherResource(resource, showErrorToast = true)
+        }
+    }
+
+    private fun observeFavoriteAdded() {
+        viewModel.favoriteAdded.observe(viewLifecycleOwner) { cityName ->
+            if (cityName == null) return@observe
+            Toast.makeText(
+                requireContext(),
+                getString(R.string.added_to_favorites, cityName),
+                Toast.LENGTH_SHORT
+            ).show()
+            viewModel.clearFavoriteAdded()
         }
     }
 

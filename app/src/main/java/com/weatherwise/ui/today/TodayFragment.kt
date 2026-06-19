@@ -96,14 +96,7 @@ class TodayFragment : Fragment() {
             findNavController().navigate(R.id.action_todayFragment_to_mapFragment)
         }
         binding.btnSave.setOnClickListener {
-            currentWeather?.let {
-                viewModel.saveToFavorites(it)
-                Toast.makeText(
-                    requireContext(),
-                    getString(R.string.added_to_favorites, it.cityName),
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
+            currentWeather?.let { viewModel.saveToFavorites(it) }
         }
 
         binding.swipeRefresh.setColorSchemeResources(R.color.primary)
@@ -111,6 +104,7 @@ class TodayFragment : Fragment() {
 
         observeWeather()
         observeForecast()
+        observeFavoriteAdded()
         checkLocationPermission()
     }
 
@@ -143,6 +137,18 @@ class TodayFragment : Fragment() {
                 // The next 8 slots (3 hours each) make a ~24 hour strip.
                 hourlyAdapter.setItems(status.data.slots.take(8))
             }
+        }
+    }
+
+    private fun observeFavoriteAdded() {
+        viewModel.favoriteAdded.observe(viewLifecycleOwner) { cityName ->
+            if (cityName == null) return@observe
+            Toast.makeText(
+                requireContext(),
+                getString(R.string.added_to_favorites, cityName),
+                Toast.LENGTH_SHORT
+            ).show()
+            viewModel.clearFavoriteAdded()
         }
     }
 

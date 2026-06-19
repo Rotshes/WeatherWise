@@ -78,20 +78,26 @@ class MapFragment : Fragment(), OnMapReadyCallback {
 
         binding.btnGrant.setOnClickListener { checkLocationPermission() }
         binding.btnSave.setOnClickListener {
-            currentWeather?.let {
-                viewModel.saveToFavorites(it)
-                Toast.makeText(
-                    requireContext(),
-                    getString(R.string.added_to_favorites, it.cityName),
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
+            currentWeather?.let { viewModel.saveToFavorites(it) }
         }
 
         val mapFragment = childFragmentManager.findFragmentById(R.id.map) as SupportMapFragment
         mapFragment.getMapAsync(this)
 
         observeWeather()
+        observeFavoriteAdded()
+    }
+
+    private fun observeFavoriteAdded() {
+        viewModel.favoriteAdded.observe(viewLifecycleOwner) { cityName ->
+            if (cityName == null) return@observe
+            Toast.makeText(
+                requireContext(),
+                getString(R.string.added_to_favorites, cityName),
+                Toast.LENGTH_SHORT
+            ).show()
+            viewModel.clearFavoriteAdded()
+        }
     }
 
     override fun onMapReady(map: GoogleMap) {
