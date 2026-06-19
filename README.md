@@ -54,6 +54,13 @@ Saved cities with edit, delete, and quick weather summary.
 
 ![Favorites screen](docs/screenshots/favorites.png)
 
+### Map
+
+Tap anywhere on the map to see weather at that spot and save it to favorites. Opened from
+the Today screen.
+
+![Map screen](docs/screenshots/map.png)
+
 ## Settings
 
 Tap the **⋮** menu (top-right) on any screen to open Settings:
