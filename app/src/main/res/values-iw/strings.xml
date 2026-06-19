@@ -112,8 +112,7 @@
     <string name="added_on_format">נוסף %1$s</string>
     <string name="added_to_favorites">%1$s נוספה למועדפים</string>
     <string name="empty_favorites_title">אין עדיין ערים שמורות</string>
-    <string name="empty_favorites_subtitle">שמרו ערים שחשובות לכם וצפו במזג האוויר שלהן כאן בכל עת</string>
-    <string name="search_a_city">חפשו עיר</string>
+    <string name="empty_favorites_subtitle">לחצו על + כדי להוסיף עיר ולצפות במזג האוויר שלה כאן</string>
     <string name="label_hint">תווית (לא חובה, למשל בית)</string>
     <string name="name_required">יש להזין שם עיר</string>
     <string name="city_added">העיר נוספה למועדפים</string>

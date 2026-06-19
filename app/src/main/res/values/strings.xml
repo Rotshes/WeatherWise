@@ -112,8 +112,7 @@
     <string name="added_on_format">Added %1$s</string>
     <string name="added_to_favorites">%1$s added to favorites</string>
     <string name="empty_favorites_title">No saved cities yet</string>
-    <string name="empty_favorites_subtitle">Save cities you care about and see their weather here anytime</string>
-    <string name="search_a_city">Search a city</string>
+    <string name="empty_favorites_subtitle">Tap + to add a city and see its weather here anytime</string>
     <string name="label_hint">Label (optional, e.g. Home)</string>
     <string name="name_required">City name is required</string>
     <string name="city_added">City added to favorites</string>
