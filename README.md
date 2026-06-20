@@ -1,8 +1,8 @@
 # WeatherWise
 
 WeatherWise is a weather app for Android. It shows the weather where you are right now,
-lets you search any city, see a 5-day and hourly forecast, check the air quality, pick a
-spot on a map to see its weather, and keep a list of your favorite cities.
+lets you search any city, see a 5-day and hourly forecast, tap a spot on a map to see its
+weather, check the air quality near you, and keep a list of your favorite cities.
 
 We built it as the final project for the Android Native Development course.
 
@@ -10,29 +10,32 @@ We built it as the final project for the Android Native Development course.
 
 - See the current weather at your location using GPS, with time-of-day backgrounds,
   animated weather icons, a local-time clock, clothing tips, and pull-to-refresh
-- Search the weather for any city by name (resets clean each time you open the tab)
+- Open **Air quality** from the Today screen for AQI, health advice, and pollutant breakdown
+- Search the weather for any city by name, with each city's **local time** shown on the result
 - See an hourly strip and a 5-day forecast for a city
-- Check the air quality (AQI) for your current location, with a legend, health advice,
-  and pollutant breakdown
-- Tap anywhere on a map to see the weather at that point
-- Save cities to a favorites list and add, edit, or delete them
+- Tap anywhere on the **Map** tab to see weather at that point (city, local time, condition,
+  temperature) and save it to favorites
+- Save cities to a favorites list and add, edit, or delete them (duplicates blocked by
+  city + country)
 - Switch between **English and Hebrew**, **dark and light mode**, and **°C / °F**
   from the settings menu (⋮ on every screen)
 
 ## Screens
 
-There are 6 fragments: Today, Search, Forecast, Air Quality, Favorites, and Map. The first
-five are reached from the bottom navigation bar; Map opens from the Today screen.
+There are 6 fragments: Today, Search, Forecast, Map, Favorites, and Air Quality. **Today,
+Search, Forecast, Map, and Favorites** are in the bottom navigation bar. **Air Quality**
+opens from a button on the Today screen.
 
 ### Today
 
-Current weather at your location, with hourly strip and clothing tips.
+Current weather at your location, with local time, hourly strip, clothing tips, and a button
+to open Air Quality.
 
 ![Today screen](docs/screenshots/today.png)
 
 ### Search
 
-Look up any city and save it to favorites.
+Look up any city, see its local time and current conditions, and save it to favorites.
 
 ![Search screen](docs/screenshots/search.png)
 
@@ -42,24 +45,26 @@ Hourly strip and next-days outlook for a searched city.
 
 ![Forecast screen](docs/screenshots/forecast.png)
 
-### Air Quality
+### Map
 
-AQI level, health advice, and pollutant breakdown for your location.
+Tap anywhere on the map to see weather at that spot — city, local time, condition, and
+temperature — in a bottom sheet. Save the city to favorites from there.
 
-![Air Quality screen](docs/screenshots/air-quality.png)
+![Map screen](docs/screenshots/map.png)
 
 ### Favorites
 
-Saved cities with edit, delete, and quick weather summary.
+Saved cities with edit, delete, swipe-to-remove, and a quick weather summary. Tap **+** to
+add a city when the list is empty.
 
 ![Favorites screen](docs/screenshots/favorites.png)
 
-### Map
+### Air Quality
 
-Tap anywhere on the map to see weather at that spot and save it to favorites. Opened from
-the Today screen.
+AQI level, health advice, and pollutant breakdown for your current location. Opened from
+Today via the **Air quality** button.
 
-![Map screen](docs/screenshots/map.png)
+![Air Quality screen](docs/screenshots/air-quality.png)
 
 ## Settings
 
@@ -119,7 +124,8 @@ Retrofit + Gson, Hilt, Glide, Coroutines, SwipeRefreshLayout, and the Google Map
 3. Sync Gradle and run on an emulator or a connected phone.
 
 Without the keys the favorites screen still works. Other screens show an error instead of
-crashing. On emulators, location may fall back to Tel Aviv if GPS is unavailable.
+crashing. If location is unavailable on Today, the app prompts you to grant permission or
+try again — it does not silently fall back to a default city.
 
 ## Project structure
 
