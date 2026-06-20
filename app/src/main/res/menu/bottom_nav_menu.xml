@@ -17,9 +17,9 @@
         android:title="@string/forecast" />
 
     <item
-        android:id="@+id/airQualityFragment"
-        android:icon="@android:drawable/ic_menu_view"
-        android:title="@string/air_quality" />
+        android:id="@+id/mapFragment"
+        android:icon="@drawable/ic_map"
+        android:title="@string/map" />
 
     <item
         android:id="@+id/favoritesFragment"

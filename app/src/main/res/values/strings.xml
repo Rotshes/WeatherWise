@@ -36,6 +36,7 @@
     <string name="daily_label">Next days</string>
     <string name="save_to_favorites">Save to favorites</string>
     <string name="open_map">Open map</string>
+    <string name="open_air_quality">Air quality</string>
 
     <!-- Weather condition descriptions (from OpenWeatherMap "main" field) -->
     <string name="condition_clear">Clear sky</string>

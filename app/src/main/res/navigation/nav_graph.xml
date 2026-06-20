@@ -11,8 +11,8 @@
         android:label="@string/today"
         tools:layout="@layout/fragment_today">
         <action
-            android:id="@+id/action_todayFragment_to_mapFragment"
-            app:destination="@id/mapFragment" />
+            android:id="@+id/action_todayFragment_to_airQualityFragment"
+            app:destination="@id/airQualityFragment" />
     </fragment>
 
     <fragment

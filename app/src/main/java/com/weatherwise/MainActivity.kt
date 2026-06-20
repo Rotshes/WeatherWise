@@ -32,13 +32,13 @@ class MainActivity : AppCompatActivity() {
             .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         navController = navHostFragment.navController
 
-        // The five bottom-bar destinations are top level (no Up arrow). Map is reached from Today.
+        // The five bottom-bar destinations are top level (no Up arrow). Air Quality opens from Today.
         val appBarConfiguration = AppBarConfiguration(
             setOf(
                 R.id.todayFragment,
                 R.id.searchFragment,
                 R.id.forecastFragment,
-                R.id.airQualityFragment,
+                R.id.mapFragment,
                 R.id.favoritesFragment
             )
         )

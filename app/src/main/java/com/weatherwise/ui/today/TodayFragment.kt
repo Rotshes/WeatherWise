@@ -93,8 +93,8 @@ class TodayFragment : Fragment() {
 
         binding.btnGrant.setOnClickListener { requestLocationPermission() }
         binding.btnRetryLocation.setOnClickListener { fetchLocation() }
-        binding.btnOpenMap.setOnClickListener {
-            findNavController().navigate(R.id.action_todayFragment_to_mapFragment)
+        binding.btnOpenAirQuality.setOnClickListener {
+            findNavController().navigate(R.id.action_todayFragment_to_airQualityFragment)
         }
         binding.btnSave.setOnClickListener {
             currentWeather?.let { viewModel.saveToFavorites(it) }

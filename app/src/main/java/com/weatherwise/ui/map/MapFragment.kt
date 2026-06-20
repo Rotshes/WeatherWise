@@ -33,6 +33,10 @@ import com.weatherwise.util.TemperatureFormatter
 import com.weatherwise.util.WeatherConditionLocalizer
 import com.weatherwise.util.WeatherIconAnimator
 import dagger.hilt.android.AndroidEntryPoint
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 
 // Map screen: the user taps anywhere on the map to see the weather at that point,
 // shown in a bottom sheet with a button to save the city to favorites.
@@ -138,12 +142,21 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         currentWeather = weather
         binding.tvCity.text =
             getString(R.string.city_country_format, weather.cityName, weather.country)
+        binding.tvTime.text = localTimeFor(weather)
         binding.tvTemp.text = TemperatureFormatter.format(weather.temperatureCelsius)
         binding.tvCondition.text = WeatherConditionLocalizer.description(
             requireContext(), weather.conditionMain, weather.iconCode
         )
         Glide.with(this).load(weather.iconUrl).into(binding.ivWeatherIcon)
         WeatherIconAnimator.animate(binding.ivWeatherIcon, weather.iconCode)
+    }
+
+    private fun localTimeFor(weather: Weather): String {
+        val localMillis = System.currentTimeMillis() + weather.timezoneSeconds * 1000L
+        val formatter = SimpleDateFormat("EEE, d MMM • HH:mm", Locale.getDefault()).apply {
+            timeZone = TimeZone.getTimeZone("UTC")
+        }
+        return formatter.format(Date(localMillis))
     }
 
     // ---- Location ----
