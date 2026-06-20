@@ -27,6 +27,7 @@ import com.weatherwise.R
 import com.weatherwise.databinding.FragmentMapBinding
 import com.weatherwise.domain.model.Weather
 import com.weatherwise.util.Constants
+import com.weatherwise.util.FavoriteSaveEvent
 import com.weatherwise.util.Status
 import com.weatherwise.util.TemperatureFormatter
 import com.weatherwise.util.WeatherConditionLocalizer
@@ -85,18 +86,20 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         mapFragment.getMapAsync(this)
 
         observeWeather()
-        observeFavoriteAdded()
+        observeFavoriteSaveEvent()
     }
 
-    private fun observeFavoriteAdded() {
-        viewModel.favoriteAdded.observe(viewLifecycleOwner) { cityName ->
-            if (cityName == null) return@observe
-            Toast.makeText(
-                requireContext(),
-                getString(R.string.added_to_favorites, cityName),
-                Toast.LENGTH_SHORT
-            ).show()
-            viewModel.clearFavoriteAdded()
+    private fun observeFavoriteSaveEvent() {
+        viewModel.favoriteSaveEvent.observe(viewLifecycleOwner) { event ->
+            if (event == null) return@observe
+            val message = when (event) {
+                is FavoriteSaveEvent.Added ->
+                    getString(R.string.added_to_favorites, event.cityName)
+                is FavoriteSaveEvent.AlreadyExists ->
+                    getString(R.string.favorite_already_exists, event.cityName)
+            }
+            Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+            viewModel.clearFavoriteSaveEvent()
         }
     }
 

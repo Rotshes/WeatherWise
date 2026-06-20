@@ -26,7 +26,7 @@ import com.weatherwise.databinding.FragmentTodayBinding
 import com.weatherwise.domain.model.Weather
 import com.weatherwise.ui.adapter.ForecastAdapter
 import com.weatherwise.ui.view.WeatherAnimationView
-import com.weatherwise.util.Constants
+import com.weatherwise.util.FavoriteSaveEvent
 import com.weatherwise.util.Status
 import com.weatherwise.util.TemperatureFormatter
 import com.weatherwise.util.WeatherConditionLocalizer
@@ -91,7 +91,8 @@ class TodayFragment : Fragment() {
             LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         binding.rvHourly.adapter = hourlyAdapter
 
-        binding.btnGrant.setOnClickListener { checkLocationPermission() }
+        binding.btnGrant.setOnClickListener { requestLocationPermission() }
+        binding.btnRetryLocation.setOnClickListener { fetchLocation() }
         binding.btnOpenMap.setOnClickListener {
             findNavController().navigate(R.id.action_todayFragment_to_mapFragment)
         }
@@ -104,7 +105,7 @@ class TodayFragment : Fragment() {
 
         observeWeather()
         observeForecast()
-        observeFavoriteAdded()
+        observeFavoriteSaveEvent()
         checkLocationPermission()
     }
 
@@ -119,6 +120,8 @@ class TodayFragment : Fragment() {
                 is Status.Success -> {
                     binding.progressBar.visibility = View.GONE
                     binding.swipeRefresh.isRefreshing = false
+                    binding.layoutPermissionDenied.visibility = View.GONE
+                    binding.swipeRefresh.isEnabled = true
                     bindWeather(status.data)
                 }
                 is Status.Error -> {
@@ -140,15 +143,17 @@ class TodayFragment : Fragment() {
         }
     }
 
-    private fun observeFavoriteAdded() {
-        viewModel.favoriteAdded.observe(viewLifecycleOwner) { cityName ->
-            if (cityName == null) return@observe
-            Toast.makeText(
-                requireContext(),
-                getString(R.string.added_to_favorites, cityName),
-                Toast.LENGTH_SHORT
-            ).show()
-            viewModel.clearFavoriteAdded()
+    private fun observeFavoriteSaveEvent() {
+        viewModel.favoriteSaveEvent.observe(viewLifecycleOwner) { event ->
+            if (event == null) return@observe
+            val message = when (event) {
+                is FavoriteSaveEvent.Added ->
+                    getString(R.string.added_to_favorites, event.cityName)
+                is FavoriteSaveEvent.AlreadyExists ->
+                    getString(R.string.favorite_already_exists, event.cityName)
+            }
+            Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+            viewModel.clearFavoriteSaveEvent()
         }
     }
 
@@ -225,14 +230,17 @@ class TodayFragment : Fragment() {
             binding.swipeRefresh.isEnabled = true
             fetchLocation()
         } else {
-            binding.swipeRefresh.isEnabled = false
-            locationPermissionLauncher.launch(
-                arrayOf(
-                    Manifest.permission.ACCESS_FINE_LOCATION,
-                    Manifest.permission.ACCESS_COARSE_LOCATION
-                )
-            )
+            showPermissionDenied()
         }
+    }
+
+    private fun requestLocationPermission() {
+        locationPermissionLauncher.launch(
+            arrayOf(
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION
+            )
+        )
     }
 
     private fun refreshWeather() {
@@ -259,32 +267,29 @@ class TodayFragment : Fragment() {
                 if (location != null) {
                     viewModel.loadWeather(location.latitude, location.longitude)
                 } else {
-                    useLastOrDefaultLocation()
+                    useLastKnownLocationOrShowUnavailable()
                 }
             }
             .addOnFailureListener {
                 if (_binding == null) return@addOnFailureListener
-                useLastOrDefaultLocation()
+                useLastKnownLocationOrShowUnavailable()
             }
     }
 
-    // Emulators (and devices with GPS turned off) often return null from getCurrentLocation.
-    // Fall back to the last known location, and finally to a default city, so the screen
-    // always shows weather instead of getting stuck.
     @SuppressLint("MissingPermission")
-    private fun useLastOrDefaultLocation() {
+    private fun useLastKnownLocationOrShowUnavailable() {
         fusedLocationClient.lastLocation
             .addOnSuccessListener { last ->
                 if (_binding == null) return@addOnSuccessListener
                 if (last != null) {
                     viewModel.loadWeather(last.latitude, last.longitude)
                 } else {
-                    viewModel.loadWeather(Constants.DEFAULT_LAT, Constants.DEFAULT_LON)
+                    showLocationUnavailable()
                 }
             }
             .addOnFailureListener {
                 if (_binding == null) return@addOnFailureListener
-                viewModel.loadWeather(Constants.DEFAULT_LAT, Constants.DEFAULT_LON)
+                showLocationUnavailable()
             }
     }
 
@@ -299,9 +304,26 @@ class TodayFragment : Fragment() {
     }
 
     private fun showPermissionDenied() {
+        currentWeather = null
+        hourlyAdapter.setItems(emptyList())
         binding.progressBar.visibility = View.GONE
         binding.swipeRefresh.isRefreshing = false
         binding.swipeRefresh.isEnabled = false
+        binding.tvNoLocationMessage.text = getString(R.string.no_location_data)
+        binding.btnGrant.visibility = View.VISIBLE
+        binding.btnRetryLocation.visibility = View.GONE
+        binding.layoutPermissionDenied.visibility = View.VISIBLE
+    }
+
+    private fun showLocationUnavailable() {
+        currentWeather = null
+        hourlyAdapter.setItems(emptyList())
+        binding.progressBar.visibility = View.GONE
+        binding.swipeRefresh.isRefreshing = false
+        binding.swipeRefresh.isEnabled = true
+        binding.tvNoLocationMessage.text = getString(R.string.location_unavailable)
+        binding.btnGrant.visibility = View.GONE
+        binding.btnRetryLocation.visibility = View.VISIBLE
         binding.layoutPermissionDenied.visibility = View.VISIBLE
     }
 
@@ -311,7 +333,17 @@ class TodayFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         timeHandler.post(timeTicker)
-        refreshLocalizedDisplay()
+        if (hasLocationPermission()) {
+            if (currentWeather == null && binding.layoutPermissionDenied.visibility == View.VISIBLE) {
+                binding.layoutPermissionDenied.visibility = View.GONE
+                binding.swipeRefresh.isEnabled = true
+                fetchLocation()
+            } else {
+                refreshLocalizedDisplay()
+            }
+        } else {
+            showPermissionDenied()
+        }
     }
 
     // Re-applies strings after a locale or °C/°F change when LiveData does not re-emit.

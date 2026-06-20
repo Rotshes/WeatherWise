@@ -3,6 +3,7 @@ package com.weatherwise.data.repository
 import androidx.lifecycle.LiveData
 import com.weatherwise.data.local.dao.FavoriteDao
 import com.weatherwise.data.local.entity.FavoriteEntity
+import com.weatherwise.util.AddFavoriteResult
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -15,13 +16,12 @@ class FavoriteRepository @Inject constructor(
 
     fun getFavorites(): LiveData<List<FavoriteEntity>> = dao.getAll()
 
-    /** Returns true if the city was added, false if it is already saved. */
-    suspend fun addFavorite(favorite: FavoriteEntity): Boolean {
+    suspend fun addFavorite(favorite: FavoriteEntity): AddFavoriteResult {
         if (dao.getByCityAndCountry(favorite.cityName, favorite.country) != null) {
-            return false
+            return AddFavoriteResult.ALREADY_EXISTS
         }
         dao.insert(favorite)
-        return true
+        return AddFavoriteResult.ADDED
     }
 
     suspend fun updateFavorite(favorite: FavoriteEntity) = dao.update(favorite)

@@ -8,6 +8,8 @@ import com.weatherwise.data.local.entity.FavoriteEntity
 import com.weatherwise.data.local.entity.toFavoriteEntity
 import com.weatherwise.data.repository.FavoriteRepository
 import com.weatherwise.data.repository.WeatherRepository
+import com.weatherwise.util.AddCityResult
+import com.weatherwise.util.AddFavoriteResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -23,24 +25,25 @@ class FavoritesViewModel @Inject constructor(
 
     val favorites: LiveData<List<FavoriteEntity>> = repository.getFavorites()
 
-    // null = nothing to report, true = city added, false = city not found.
-    private val _addStatus = MutableLiveData<Boolean?>()
-    val addStatus: LiveData<Boolean?> = _addStatus
+    // null = nothing to report.
+    private val _addCityResult = MutableLiveData<AddCityResult?>()
+    val addCityResult: LiveData<AddCityResult?> = _addCityResult
 
     // Looks up a city's weather and, if found, saves it as a favorite with an optional label.
     fun addCityByName(name: String, label: String) {
         viewModelScope.launch {
             val weather = weatherRepository.fetchWeatherByCity(name)
-            when {
-                weather == null -> _addStatus.value = false
-                repository.addFavorite(weather.toFavoriteEntity(label)) -> _addStatus.value = true
-                else -> Unit // already saved — no feedback
+            _addCityResult.value = when {
+                weather == null -> AddCityResult.NotFound
+                repository.addFavorite(weather.toFavoriteEntity(label)) == AddFavoriteResult.ADDED ->
+                    AddCityResult.Added
+                else -> AddCityResult.AlreadyExists(weather.cityName)
             }
         }
     }
 
-    fun clearAddStatus() {
-        _addStatus.value = null
+    fun clearAddCityResult() {
+        _addCityResult.value = null
     }
 
     fun addFavorite(favorite: FavoriteEntity) {

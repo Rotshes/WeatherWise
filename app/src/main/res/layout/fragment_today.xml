@@ -251,10 +251,11 @@
         android:visibility="gone">
 
         <TextView
+            android:id="@+id/tvNoLocationMessage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="@string/location_permission_denied"
+            android:text="@string/no_location_data"
             android:textSize="15sp" />
 
         <com.google.android.material.button.MaterialButton
@@ -263,6 +264,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/grant" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRetryLocation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/try_again"
+            android:visibility="gone" />
 
     </LinearLayout>
 

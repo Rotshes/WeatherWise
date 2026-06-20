@@ -21,6 +21,7 @@ import com.weatherwise.R
 import com.weatherwise.data.local.entity.FavoriteEntity
 import com.weatherwise.databinding.FragmentFavoritesBinding
 import com.weatherwise.ui.adapter.FavoriteAdapter
+import com.weatherwise.util.AddCityResult
 import dagger.hilt.android.AndroidEntryPoint
 
 // Favorites screen: shows the cities saved in the local Room database and lets the user
@@ -59,7 +60,7 @@ class FavoritesFragment : Fragment() {
         binding.fabAddFavorite.setOnClickListener { showAddDialog() }
 
         observeFavorites()
-        observeAddStatus()
+        observeAddCityResult()
     }
 
     override fun onResume() {
@@ -84,12 +85,17 @@ class FavoritesFragment : Fragment() {
         }
     }
 
-    private fun observeAddStatus() {
-        viewModel.addStatus.observe(viewLifecycleOwner) { added ->
-            if (added == null) return@observe
-            val message = if (added) R.string.city_added else R.string.city_not_found
-            Toast.makeText(requireContext(), getString(message), Toast.LENGTH_SHORT).show()
-            viewModel.clearAddStatus()
+    private fun observeAddCityResult() {
+        viewModel.addCityResult.observe(viewLifecycleOwner) { result ->
+            if (result == null) return@observe
+            val message = when (result) {
+                AddCityResult.Added -> getString(R.string.city_added)
+                AddCityResult.NotFound -> getString(R.string.city_not_found)
+                is AddCityResult.AlreadyExists ->
+                    getString(R.string.favorite_already_exists, result.cityName)
+            }
+            Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+            viewModel.clearAddCityResult()
         }
     }
 

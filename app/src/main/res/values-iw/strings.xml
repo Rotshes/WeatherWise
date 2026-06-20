@@ -62,7 +62,7 @@
 
     <!-- Location -->
     <string name="location_permission_denied">כדי להציג את מזג האוויר באזורכם נדרשת הרשאת מיקום. אפשרו אותה כדי להמשיך.</string>
-    <string name="location_unavailable">לא הצלחנו לאתר את מיקומכם. נסו שוב.</string>
+    <string name="location_unavailable">לא הצלחנו לאתר את מיקומכם.</string>
 
     <!-- Settings -->
     <string name="settings">הגדרות</string>
@@ -117,6 +117,9 @@
     <string name="name_required">יש להזין שם עיר</string>
     <string name="city_added">העיר נוספה למועדפים</string>
     <string name="city_not_found">העיר לא נמצאה</string>
+    <string name="favorite_already_exists">%1$s כבר נמצאת במועדפים</string>
+    <string name="no_location_data">אין נתוני מיקום. הפעילו מיקום כדי לראות את מזג האוויר באזורכם.</string>
+    <string name="try_again">נסו שוב</string>
 
     <!-- Map -->
     <string name="map_tap_hint">הקישו בכל מקום במפה כדי לראות את מזג האוויר שם</string>

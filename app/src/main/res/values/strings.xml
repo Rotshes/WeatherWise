@@ -62,7 +62,7 @@
 
     <!-- Location -->
     <string name="location_permission_denied">Location permission is needed to show the weather near you. Enable it to continue.</string>
-    <string name="location_unavailable">Could not get your location. Try again.</string>
+    <string name="location_unavailable">Could not get your location.</string>
 
     <!-- Settings -->
     <string name="settings">Settings</string>
@@ -117,6 +117,9 @@
     <string name="name_required">City name is required</string>
     <string name="city_added">City added to favorites</string>
     <string name="city_not_found">City not found</string>
+    <string name="favorite_already_exists">%1$s is already in favorites</string>
+    <string name="no_location_data">No location data available. Enable location to see weather near you.</string>
+    <string name="try_again">Try again</string>
 
     <!-- Map -->
     <string name="map_tap_hint">Tap anywhere on the map to see the weather there</string>

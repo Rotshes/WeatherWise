@@ -9,6 +9,8 @@ import com.weatherwise.data.local.entity.toFavoriteEntity
 import com.weatherwise.data.repository.FavoriteRepository
 import com.weatherwise.data.repository.WeatherRepository
 import com.weatherwise.domain.model.Weather
+import com.weatherwise.util.AddFavoriteResult
+import com.weatherwise.util.FavoriteSaveEvent
 import com.weatherwise.util.Resource
 import com.weatherwise.util.SettingsManager
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -24,8 +26,8 @@ class SearchViewModel @Inject constructor(
 
     private val city = MutableLiveData<Pair<String, String>?>(null)
 
-    private val _favoriteAdded = MutableLiveData<String?>()
-    val favoriteAdded: LiveData<String?> = _favoriteAdded
+    private val _favoriteSaveEvent = MutableLiveData<FavoriteSaveEvent?>()
+    val favoriteSaveEvent: LiveData<FavoriteSaveEvent?> = _favoriteSaveEvent
 
     val weather: LiveData<Resource<Weather>> = city.switchMap { request ->
         if (request == null) {
@@ -45,15 +47,16 @@ class SearchViewModel @Inject constructor(
 
     fun saveToFavorites(weather: Weather) {
         viewModelScope.launch {
-            _favoriteAdded.value = if (favoriteRepository.addFavorite(weather.toFavoriteEntity())) {
-                weather.cityName
-            } else {
-                null
+            _favoriteSaveEvent.value = when (
+                favoriteRepository.addFavorite(weather.toFavoriteEntity())
+            ) {
+                AddFavoriteResult.ADDED -> FavoriteSaveEvent.Added(weather.cityName)
+                AddFavoriteResult.ALREADY_EXISTS -> FavoriteSaveEvent.AlreadyExists(weather.cityName)
             }
         }
     }
 
-    fun clearFavoriteAdded() {
-        _favoriteAdded.value = null
+    fun clearFavoriteSaveEvent() {
+        _favoriteSaveEvent.value = null
     }
 }
