@@ -1,7 +1,6 @@
 package com.weatherwise.ui.today
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Handler
@@ -276,8 +275,11 @@ class TodayFragment : Fragment() {
             }
     }
 
-    @SuppressLint("MissingPermission")
     private fun useLastKnownLocationOrShowUnavailable() {
+        if (!hasLocationPermission()) {
+            showLocationUnavailable()
+            return
+        }
         fusedLocationClient.lastLocation
             .addOnSuccessListener { last ->
                 if (_binding == null) return@addOnSuccessListener

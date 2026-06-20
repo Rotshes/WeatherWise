@@ -118,6 +118,9 @@
     <string name="name_required">City name is required</string>
     <string name="city_added">City added to favorites</string>
     <string name="city_not_found">City not found</string>
+    <string name="error_load_weather">Could not load weather</string>
+    <string name="error_load_forecast">Could not load forecast</string>
+    <string name="error_load_air_quality">Could not load air quality</string>
     <string name="favorite_already_exists">%1$s is already in favorites</string>
     <string name="no_location_data">No location data available. Enable location to see weather near you.</string>
     <string name="try_again">Try again</string>

@@ -1,7 +1,6 @@
 package com.weatherwise.ui.airquality
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -210,8 +209,11 @@ class AirQualityFragment : Fragment() {
     // Emulators (and devices with GPS off) often return null from getCurrentLocation.
     // Fall back to the last known location, then to a default city, so the screen
     // always shows data instead of getting stuck.
-    @SuppressLint("MissingPermission")
     private fun useLastOrDefaultLocation() {
+        if (!hasLocationPermission()) {
+            showPermissionDenied()
+            return
+        }
         fusedLocationClient.lastLocation
             .addOnSuccessListener { last ->
                 if (_binding == null) return@addOnSuccessListener

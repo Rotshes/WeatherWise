@@ -1,7 +1,9 @@
 package com.weatherwise.data.repository
 
+import android.content.Context
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.liveData
+import com.weatherwise.R
 import com.weatherwise.data.remote.api.WeatherApiService
 import com.weatherwise.data.remote.model.weather.AirPollutionResponse
 import com.weatherwise.data.remote.model.weather.ForecastResponse
@@ -12,6 +14,7 @@ import com.weatherwise.domain.model.ForecastSlot
 import com.weatherwise.domain.model.Weather
 import com.weatherwise.util.Resource
 import com.weatherwise.util.SettingsManager
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -20,7 +23,8 @@ import javax.inject.Singleton
 // Every function returns LiveData<Resource<...>>: it emits Loading first, then Success or Error.
 @Singleton
 class WeatherRepository @Inject constructor(
-    private val api: WeatherApiService
+    private val api: WeatherApiService,
+    @ApplicationContext private val context: Context
 ) {
 
     fun getCurrentWeather(lat: Double, lon: Double): LiveData<Resource<Weather>> =
@@ -31,7 +35,7 @@ class WeatherRepository @Inject constructor(
                     api.getCurrentWeatherByCoords(lat, lon, lang = SettingsManager.apiLanguageCode()).toWeather()
                 ))
             } catch (e: Exception) {
-                emit(Resource.error(e.localizedMessage ?: "Could not load weather"))
+                emit(Resource.error(e.localizedMessage ?: context.getString(R.string.error_load_weather)))
             }
         }
 
@@ -43,7 +47,7 @@ class WeatherRepository @Inject constructor(
                     api.getCurrentWeatherByCity(city, lang = SettingsManager.apiLanguageCode()).toWeather()
                 ))
             } catch (e: Exception) {
-                emit(Resource.error(e.localizedMessage ?: "City not found"))
+                emit(Resource.error(e.localizedMessage ?: context.getString(R.string.city_not_found)))
             }
         }
 
@@ -55,7 +59,7 @@ class WeatherRepository @Inject constructor(
                     api.getForecastByCity(city, lang = SettingsManager.apiLanguageCode()).toForecast()
                 ))
             } catch (e: Exception) {
-                emit(Resource.error(e.localizedMessage ?: "Could not load forecast"))
+                emit(Resource.error(e.localizedMessage ?: context.getString(R.string.error_load_forecast)))
             }
         }
 
@@ -67,7 +71,7 @@ class WeatherRepository @Inject constructor(
                     api.getForecastByCoords(lat, lon, lang = SettingsManager.apiLanguageCode()).toForecast()
                 ))
             } catch (e: Exception) {
-                emit(Resource.error(e.localizedMessage ?: "Could not load forecast"))
+                emit(Resource.error(e.localizedMessage ?: context.getString(R.string.error_load_forecast)))
             }
         }
 
@@ -77,7 +81,7 @@ class WeatherRepository @Inject constructor(
             try {
                 emit(Resource.success(api.getAirPollution(lat, lon).toAirQuality()))
             } catch (e: Exception) {
-                emit(Resource.error(e.localizedMessage ?: "Could not load air quality"))
+                emit(Resource.error(e.localizedMessage ?: context.getString(R.string.error_load_air_quality)))
             }
         }
 
